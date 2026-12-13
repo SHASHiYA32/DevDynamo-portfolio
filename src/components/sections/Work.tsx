@@ -3,7 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import Reveal from "@/src/components/Reveal";
 import { projects } from "@/src/lib/content";
-import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from "@/src/lib/gsap";
+import {
+  gsap,
+  ScrollTrigger,
+  useGSAP,
+  prefersReducedMotion,
+} from "@/src/lib/gsap";
+import Image from "next/image";
 
 const VISIBLE = 4;
 type Project = (typeof projects)[number];
@@ -34,11 +40,12 @@ function Row({ p, i }: { p: Project; i: number }) {
         });
       }
     },
-    { scope: ref }
+    { scope: ref },
   );
 
   const handlePointerEnter = (e: React.PointerEvent<HTMLAnchorElement>) => {
-    if (e.pointerType !== "mouse" || prefersReducedMotion() || !peekRef.current) return;
+    if (e.pointerType !== "mouse" || prefersReducedMotion() || !peekRef.current)
+      return;
     gsap.to(peekRef.current, {
       y: -14,
       rotation: 2.5,
@@ -82,8 +89,19 @@ function Row({ p, i }: { p: Project; i: number }) {
       <span className="work-row__meta">{p.stack}</span>
 
       {p.image && (
-        <span ref={peekRef} className="work-row__peek" aria-hidden="true">
-          <img src={p.image} alt="" loading="lazy" />
+        <span
+          ref={peekRef}
+          className="work-row__peek"
+          aria-hidden="true"
+          style={{ position: "relative", display: "inline-block" }}
+        >
+          <Image
+            src={p.image}
+            alt=""
+            fill
+            sizes="320px"
+            className="object-cover"
+          />
         </span>
       )}
     </a>
@@ -105,19 +123,28 @@ export default function Work() {
         <Reveal as="h2" className="work__title display">
           Recent projects
         </Reveal>
-        <p className="work__note">Live builds you can open and click through. More case studies are on the way.</p>
+        <p className="work__note">
+          Live builds you can open and click through. More case studies are on
+          the way.
+        </p>
       </div>
 
       <div className="work-list">
         {projects.slice(0, VISIBLE).map((p, i) => (
           <Row key={p.title} p={p} i={i} />
         ))}
-        {open && more.map((p, i) => <Row key={p.title} p={p} i={i + VISIBLE} />)}
+        {open &&
+          more.map((p, i) => <Row key={p.title} p={p} i={i + VISIBLE} />)}
       </div>
 
       {more.length > 0 && (
         <div className="work__more">
-          <button type="button" className="btn btn--ghost" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+          <button
+            type="button"
+            className="btn btn--ghost"
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
             {open ? "See less" : `See more (${more.length})`}
           </button>
         </div>
