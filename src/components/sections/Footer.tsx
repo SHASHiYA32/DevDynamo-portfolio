@@ -3,13 +3,14 @@
 import { useEffect, useRef } from "react";
 import Logo from "@/src/components/Logo";
 import AsciiWordmark from "@/src/components/AsciiWordmark";
+import NavLink from "@/src/components/NavLink";
 import { contact, founder } from "@/src/lib/content";
 import { ScrollTrigger } from "@/src/lib/gsap";
-import { scrollToId, scrollToTop } from "@/src/lib/scroll";
+import { scrollToTop } from "@/src/lib/scroll";
 
 const studio = [
   { href: "#services", label: "Services" },
-  { href: "#work", label: "Work" },
+  { href: "/work", label: "Work" },
   { href: "#team", label: "Team" },
   { href: "#faq", label: "FAQ" },
   { href: "#contact", label: "Contact" },
@@ -65,15 +66,7 @@ export default function Footer() {
           <ul>
             {studio.map((l) => (
               <li key={l.href}>
-                <a
-                  href={l.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToId(l.href);
-                  }}
-                >
-                  {l.label}
-                </a>
+                <NavLink href={l.href}>{l.label}</NavLink>
               </li>
             ))}
           </ul>
