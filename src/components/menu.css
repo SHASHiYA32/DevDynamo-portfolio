@@ -42,6 +42,8 @@
 /* ---------- The page ("shell") ---------- */
 html.menu-open {
   overflow: hidden;
+  /* keep the scrollbar's space so the page doesn't jump sideways when it is hidden (desktop) */
+  scrollbar-gutter: stable;
 }
 .scroll-spacer {
   display: none;

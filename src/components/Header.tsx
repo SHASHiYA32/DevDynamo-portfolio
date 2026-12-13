@@ -108,9 +108,15 @@ export default function Header() {
             ))}
           </div>
           <ThemeToggle />
-          <NavLink href="#contact" className="btn btn--solid btn--sm">
+          {/* Desktop: pushes the page back and opens the contact panel (see ContactPanel) */}
+          <button
+            type="button"
+            className="btn btn--solid btn--sm"
+            aria-controls="contact-panel"
+            onClick={() => window.dispatchEvent(new Event("dd:contact-open"))}
+          >
             Contact
-          </NavLink>
+          </button>
 
           {/* Phones: opens the push-back menu (see MobileMenu) */}
           <button
