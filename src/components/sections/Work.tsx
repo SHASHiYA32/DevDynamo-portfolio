@@ -6,10 +6,15 @@ import Reveal from "../Reveal";
 import { projects } from "@/src/lib/content";
 import { gsap, useGSAP, prefersReducedMotion } from "@/src/lib/gsap";
 import "./work.css";
+import Image from "next/image";
 
 const VISIBLE = 4;
 type Project = (typeof projects)[number];
-type Follow = { x: (n: number) => void; y: (n: number) => void; r: (n: number) => void };
+type Follow = {
+  x: (n: number) => void;
+  y: (n: number) => void;
+  r: (n: number) => void;
+};
 
 function Row({ p, i }: { p: Project; i: number }) {
   const ref = useRef<HTMLAnchorElement>(null);
@@ -43,15 +48,27 @@ function Row({ p, i }: { p: Project; i: number }) {
         };
       }
     },
-    { scope: ref }
+    { scope: ref },
   );
 
   const showPeek = (isMouse: boolean) => {
     const a = showRef.current;
     if (!isMouse || prefersReducedMotion() || !a) return;
-    gsap.to(a, { autoAlpha: 1, y: 0, rotation: 0, scale: 1, duration: 0.6, ease: "power3.out", overwrite: "auto" });
+    gsap.to(a, {
+      autoAlpha: 1,
+      y: 0,
+      rotation: 0,
+      scale: 1,
+      duration: 0.6,
+      ease: "power3.out",
+      overwrite: "auto",
+    });
     if (imgRef.current) {
-      gsap.fromTo(imgRef.current, { scale: 1.35 }, { scale: 1, duration: 1, ease: "expo.out", overwrite: "auto" });
+      gsap.fromTo(
+        imgRef.current,
+        { scale: 1.35 },
+        { scale: 1, duration: 1, ease: "expo.out", overwrite: "auto" },
+      );
     }
   };
 
@@ -62,7 +79,15 @@ function Row({ p, i }: { p: Project; i: number }) {
       gsap.set(a, { autoAlpha: 0 });
       return;
     }
-    gsap.to(a, { autoAlpha: 0, y: 30, rotation: -4, scale: 0.92, duration: 0.35, ease: "power2.inOut", overwrite: "auto" });
+    gsap.to(a, {
+      autoAlpha: 0,
+      y: 30,
+      rotation: -4,
+      scale: 0.92,
+      duration: 0.35,
+      ease: "power2.inOut",
+      overwrite: "auto",
+    });
     follow.current?.x(0);
     follow.current?.y(0);
     follow.current?.r(0);
@@ -100,7 +125,14 @@ function Row({ p, i }: { p: Project; i: number }) {
       <span className="work-row__meta">
         {p.stack}
         <svg className="work-row__go" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          <path
+            d="M7 17 17 7M8 7h9v9"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </svg>
       </span>
 
@@ -109,8 +141,15 @@ function Row({ p, i }: { p: Project; i: number }) {
           <span className="work-row__pv-a" ref={showRef}>
             <span className="work-row__pv-b" ref={followRef}>
               <span className="work-row__pv-c">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img ref={imgRef} src={imageSrc} alt="" decoding="async" loading="lazy" />
+                <Image
+                  ref={imgRef}
+                  src={imageSrc}
+                  alt=""
+                  width={800}
+                  height={600}
+                  decoding="async"
+                  loading="lazy"
+                />
               </span>
             </span>
           </span>
@@ -129,7 +168,10 @@ export default function Work() {
         <Reveal as="h2" className="work__title display">
           Recent projects
         </Reveal>
-        <p className="work__note">Live builds you can open and click through. More case studies are on the way.</p>
+        <p className="work__note">
+          Live builds you can open and click through. More case studies are on
+          the way.
+        </p>
       </div>
 
       <div className="work-list">
