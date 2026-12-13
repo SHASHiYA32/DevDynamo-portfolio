@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import Preloader from "@/src/components/Preloader";
 import SmoothScroll from "@/src/components/SmoothScroll";
+import MobileMenu from "@/src/components/MobileMenu";
 import Header from "@/src/components/Header";
 import Footer from "@/src/components/sections/Footer";
 
@@ -35,11 +36,7 @@ export const viewport: Viewport = {
 // Runs before first paint so the theme never flashes.
 const themeScript = `(function(){try{var t=localStorage.getItem("dd-theme");if(!t){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){}})()`;
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
@@ -55,11 +52,23 @@ export default function RootLayout({
         </noscript>
         <Preloader />
         <SmoothScroll />
-        <Header />
-        <main id="main" className="page-main">
-          {children}
-        </main>
-        <Footer />
+
+        {/* Mobile menu sits behind the page. */}
+        <MobileMenu />
+
+        {/* The whole page lives in the shell, so on phones it can be pushed back as one piece. */}
+        <div id="shell" className="shell">
+          <div className="shell__inner">
+            <Header />
+            <main id="main" className="page-main">
+              {children}
+            </main>
+            <Footer />
+          </div>
+        </div>
+
+        {/* Keeps the page height while the shell is pinned during the menu animation. */}
+        <div id="scroll-spacer" className="scroll-spacer" aria-hidden="true" />
       </body>
     </html>
   );

@@ -1,0 +1,165 @@
+/* ==========================================================================
+   Phone menu: hamburger, the pushed-back page ("shell"), and the menu panel
+   ========================================================================== */
+
+/* ---------- Hamburger (phones only) ---------- */
+.burger {
+  display: none;
+}
+@media (max-width: 759px) {
+  /* The header keeps just the logo and the hamburger. Theme + Contact live in the menu. */
+  .header .nav .btn,
+  .header .nav .theme-toggle {
+    display: none;
+  }
+  .burger {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    transition: border-color 0.3s;
+  }
+  .burger span {
+    display: block;
+    width: 1.15rem;
+    height: 2px;
+    background: currentColor;
+    transition: transform 0.5s var(--ease);
+  }
+  .burger:active span:first-child {
+    transform: translateY(-1px) scaleX(0.7);
+  }
+  .burger:active span:last-child {
+    transform: translateY(1px) scaleX(0.7);
+  }
+}
+
+/* ---------- The page ("shell") ---------- */
+html.menu-open {
+  overflow: hidden;
+}
+.scroll-spacer {
+  display: none;
+}
+/* While the menu is open the whole page is pinned to the screen, scrolled to where you were. */
+.shell.is-pushed {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  background: var(--bg);
+  will-change: transform;
+}
+.shell.is-pushed .shell__inner {
+  transform: translateY(calc(var(--sy, 0px) * -1));
+}
+/* The header is normally fixed; inside the transformed page it has to be placed by hand. */
+.shell.is-pushed .header {
+  position: absolute;
+  top: var(--sy, 0px);
+}
+.shell.is-pushed .header__bar {
+  transform: none;
+}
+/* Pushed-back page dims as it recedes. */
+.shell.is-pushed::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  background: #05050a;
+  opacity: calc(var(--dim, 0) * 0.5);
+  pointer-events: none;
+}
+
+/* ---------- Menu panel (sits behind the page) ---------- */
+.mmenu {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(5.5rem, 15vh, 7rem) var(--gutter) 1.75rem 36vw;
+  overflow: hidden;
+  background:
+    radial-gradient(70% 40% at 100% 0%, color-mix(in srgb, var(--purple) 55%, transparent), transparent),
+    radial-gradient(80% 45% at 100% 100%, color-mix(in srgb, var(--blue) 50%, transparent), transparent),
+    var(--fg);
+  color: var(--bg);
+}
+.mmenu[hidden] {
+  display: none;
+}
+@media (min-width: 760px) {
+  .mmenu {
+    display: none;
+  }
+}
+
+.mmenu__close {
+  position: absolute;
+  top: 0.9rem;
+  right: var(--gutter);
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid color-mix(in srgb, var(--bg) 30%, transparent);
+  border-radius: 50%;
+}
+.mmenu__close span {
+  position: absolute;
+  width: 1.15rem;
+  height: 2px;
+  background: currentColor;
+}
+.mmenu__close span:first-child {
+  transform: rotate(45deg);
+}
+.mmenu__close span:last-child {
+  transform: rotate(-45deg);
+}
+
+.mmenu__list {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mmenu__item {
+  display: block;
+  padding: 0.2rem 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(2.1rem, 10vw, 3.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+.mmenu__item[aria-current="page"] {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.mmenu__foot {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+.mmenu__foot a {
+  color: color-mix(in srgb, var(--bg) 75%, transparent);
+}
+.mmenu .theme-toggle {
+  border-color: color-mix(in srgb, var(--bg) 30%, transparent);
+}

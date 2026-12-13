@@ -11,7 +11,8 @@ import { scrollToTop } from "@/src/lib/scroll";
 const studio = [
   { href: "#services", label: "Services" },
   { href: "/work", label: "Work" },
-  { href: "#team", label: "Team" },
+  { href: "/about", label: "About" },
+  { href: "/team", label: "Team" },
   { href: "#faq", label: "FAQ" },
   { href: "#contact", label: "Contact" },
 ];
