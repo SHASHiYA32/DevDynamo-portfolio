@@ -1,15 +1,33 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 type Theme = "light" | "dark";
 
-export default function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("light");
+const listeners = new Set<() => void>();
 
-  useEffect(() => {
-    setTheme((document.documentElement.dataset.theme as Theme) || "light");
-  }, []);
+function subscribe(callback: () => void) {
+  listeners.add(callback);
+  return () => {
+    listeners.delete(callback);
+  };
+}
+
+function emitChange() {
+  listeners.forEach((listener) => listener());
+}
+
+function getSnapshot(): Theme {
+  const current = document.documentElement.dataset.theme;
+  return current === "dark" ? "dark" : "light";
+}
+
+function getServerSnapshot(): Theme {
+  return "light";
+}
+
+export default function ThemeToggle() {
+  const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   const toggle = () => {
     const next: Theme = theme === "dark" ? "light" : "dark";
@@ -19,7 +37,7 @@ export default function ThemeToggle() {
     } catch {
       /* storage unavailable, theme still applies for this visit */
     }
-    setTheme(next);
+    emitChange();
   };
 
   return (
