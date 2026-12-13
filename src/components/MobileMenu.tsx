@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import type Lenis from "lenis";
 import ThemeToggle from "@/src/components/ThemeToggle";
+import ContactPanel from "@/src/components/ContactPanel";
 import { contact } from "@/src/lib/content";
 import { gsap, prefersReducedMotion } from "@/src/lib/gsap";
 import { scrollToId, scrollToTop } from "@/src/lib/scroll";
@@ -179,6 +180,7 @@ export default function MobileMenu() {
   }, [router]);
 
   return (
+    <>
     <div id="mobile-menu" className="mmenu" ref={menu} hidden role="dialog" aria-modal="true" aria-label="Menu">
       <button type="button" className="mmenu__close" ref={closeBtn} aria-label="Close menu">
         <span />
@@ -207,5 +209,9 @@ export default function MobileMenu() {
         <a href={`mailto:${contact.email}`}>{contact.email}</a>
       </div>
     </div>
+
+    {/* Desktop contact panel: opened by the header's Contact button */}
+    <ContactPanel />
+    </>
   );
 }

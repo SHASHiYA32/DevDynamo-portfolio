@@ -1,0 +1,206 @@
+/* ==========================================================================
+   Contact panel (desktop). The page itself is pushed back by the .shell.is-pushed rules in menu.css
+   ========================================================================== */
+
+.cpanel {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: flex-end;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background:
+    radial-gradient(60% 45% at 100% 0%, color-mix(in srgb, var(--purple) 55%, transparent), transparent),
+    radial-gradient(70% 50% at 100% 100%, color-mix(in srgb, var(--blue) 50%, transparent), transparent),
+    var(--fg);
+  color: var(--bg);
+}
+.cpanel[hidden] {
+  display: none;
+}
+@media (max-width: 759px) {
+  .cpanel {
+    display: none;
+  }
+}
+
+.cpanel__inner {
+  width: min(34rem, 38vw);
+  min-width: 19rem;
+  margin-right: var(--gutter);
+  padding: 6.5rem 0 2.5rem;
+}
+
+.cpanel__close {
+  position: fixed;
+  top: 0.9rem;
+  right: var(--gutter);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid color-mix(in srgb, var(--bg) 30%, transparent);
+  border-radius: 50%;
+  transition: border-color 0.3s, transform 0.6s var(--ease);
+}
+.cpanel__close:hover {
+  border-color: var(--bg);
+  transform: rotate(90deg);
+}
+.cpanel__close span {
+  position: absolute;
+  width: 1.15rem;
+  height: 2px;
+  background: currentColor;
+}
+.cpanel__close span:first-child {
+  transform: rotate(45deg);
+}
+.cpanel__close span:last-child {
+  transform: rotate(-45deg);
+}
+
+.cpanel__title {
+  font-size: clamp(2.6rem, 5vw, 4.6rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+.cpanel__lede {
+  margin-top: 0.9rem;
+  color: color-mix(in srgb, var(--bg) 70%, transparent);
+}
+
+/* Email / call / WhatsApp */
+.cpanel__links {
+  display: grid;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cpanel__links a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--bg) 18%, transparent);
+  overflow-wrap: anywhere;
+  transition: padding-left 0.5s var(--ease);
+}
+.cpanel__links li:last-child a {
+  border-bottom: 1px solid color-mix(in srgb, var(--bg) 18%, transparent);
+}
+.cpanel__links a:hover {
+  padding-left: 0.6rem;
+}
+.cpanel__links svg {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.cpanel__links small {
+  display: block;
+  color: color-mix(in srgb, var(--bg) 60%, transparent);
+  font-size: 0.8rem;
+}
+
+/* Facebook / Instagram / LinkedIn */
+.cpanel__social {
+  display: flex;
+  gap: 0.6rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cpanel__social a {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid color-mix(in srgb, var(--bg) 28%, transparent);
+  border-radius: 50%;
+  transition: background-color 0.4s, border-color 0.4s, transform 0.5s var(--ease);
+}
+.cpanel__social a:hover {
+  border-color: transparent;
+  background: var(--grad);
+  color: #fff;
+  transform: translateY(-3px);
+}
+.cpanel__social svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+/* Form */
+.cpanel__form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.cpanel__row {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 1100px) {
+  .cpanel__row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.cfield {
+  display: grid;
+  gap: 0.4rem;
+}
+.cfield span {
+  color: color-mix(in srgb, var(--bg) 62%, transparent);
+  font-size: 0.85rem;
+}
+.cfield input,
+.cfield textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--bg) 24%, transparent);
+  border-radius: 0.8rem;
+  background: color-mix(in srgb, var(--bg) 7%, transparent);
+  color: var(--bg);
+  font: inherit;
+  transition: border-color 0.3s, background-color 0.3s;
+}
+.cfield textarea {
+  resize: vertical;
+  min-height: 6.5rem;
+}
+.cfield input:focus,
+.cfield textarea:focus {
+  outline: none;
+  border-color: var(--bg);
+  background: color-mix(in srgb, var(--bg) 11%, transparent);
+}
+.cpanel__hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.cpanel__send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.25rem;
+}
+.cpanel__send .btn[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+.cpanel__status {
+  flex: 1 1 12rem;
+  min-height: 1.4em;
+  font-size: 0.92rem;
+  color: color-mix(in srgb, var(--bg) 80%, transparent);
+}
+.cpanel__status a {
+  text-decoration: underline;
+}
