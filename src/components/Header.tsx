@@ -1,19 +1,23 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Logo from "@/src/components/Logo";
 import ThemeToggle from "@/src/components/ThemeToggle";
+import NavLink from "@/src/components/NavLink";
 import { ScrollTrigger, useGSAP } from "@/src/lib/gsap";
-import { scrollToId, scrollToTop } from "@/src/lib/scroll";
+import { scrollToTop } from "@/src/lib/scroll";
 
 const links = [
   { href: "#services", label: "Services" },
-  { href: "#work", label: "Work" },
+  { href: "/work", label: "Work" },
   { href: "#team", label: "Team" },
 ];
 
 export default function Header() {
   const ref = useRef<HTMLElement>(null);
+  const pathname = usePathname();
 
   // Hide on scroll down, return on scroll up, get a soft backdrop once off the top.
   useGSAP(
@@ -33,39 +37,46 @@ export default function Header() {
     { scope: ref }
   );
 
-  const go = (e: React.MouseEvent, href: string) => {
-    e.preventDefault();
-    scrollToId(href);
-  };
+  const brand = (
+    <>
+      <Logo />
+      <span>DevDynamo</span>
+    </>
+  );
 
   return (
     <header className="header" ref={ref}>
       <div className="header__bar">
-        <a
-          href="#top"
-          className="brand"
-          aria-label="DevDynamo, back to top"
-          onClick={(e) => {
-            e.preventDefault();
-            scrollToTop();
-          }}
-        >
-          <Logo />
-          <span>DevDynamo</span>
-        </a>
+        {pathname === "/" ? (
+          <a
+            href="#top"
+            className="brand"
+            aria-label="DevDynamo, back to top"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToTop();
+            }}
+          >
+            {brand}
+          </a>
+        ) : (
+          <Link href="/" className="brand" aria-label="DevDynamo, home">
+            {brand}
+          </Link>
+        )}
 
         <nav className="nav" aria-label="Main">
           <div className="nav__links">
             {links.map((l) => (
-              <a key={l.href} href={l.href} onClick={(e) => go(e, l.href)}>
+              <NavLink key={l.href} href={l.href}>
                 {l.label}
-              </a>
+              </NavLink>
             ))}
           </div>
           <ThemeToggle />
-          <a href="#contact" className="btn btn--solid btn--sm" onClick={(e) => go(e, "#contact")}>
+          <NavLink href="#contact" className="btn btn--solid btn--sm">
             Contact
-          </a>
+          </NavLink>
         </nav>
       </div>
     </header>
