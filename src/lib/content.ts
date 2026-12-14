@@ -52,6 +52,24 @@ export const stack = [
 // Add more projects to this list. The first 4 show by default; the rest sit behind a "See more" button.
 export const projects: { title: string; stack: string; url: string; image: string; }[] = [
   {
+    title: "Velaura",
+    stack: "React, Tailwind, Next.js, GSAP, Three.js",
+    url: "https://dd-velaura.vercel.app/",
+    image: "/work/velaura.png",
+  },
+  {
+    title: "DDash",
+    stack: "React, Tailwind, Next.js, GSAP",
+    url: "https://ddash-by-devdynamo.vercel.app/",
+    image: "/work/DDash.png",
+  },
+  {
+    title: "DD/UI",
+    stack: "React, Tailwind, NPM",
+    url: "https://ddui-by-devdynamo.vercel.app/",
+    image: "/work/DDUI.png",
+  },
+  {
     title: "Aura Finance",
     stack: "Next.js, Supabase",
     url: "https://personal-finance-tracker-psi-six.vercel.app/",
@@ -74,12 +92,6 @@ export const projects: { title: string; stack: string; url: string; image: strin
     stack: "React, Tailwind",
     url: "https://aurex-production.vercel.app/",
     image: "/work/aurex.png",
-  },
-  {
-    title: "Velaura",
-    stack: "React, Tailwind",
-    url: "https://velaura-by-devdynamo.vercel.app/",
-    image: "/work/velaura.png",
   },
 ];
 
